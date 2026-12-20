@@ -1,0 +1,25 @@
+package racegame.util;
+
+import java.util.Locale;
+
+/** Number formatting that looks the same on every computer (always "12.5", never "12,5"). */
+public final class Format {
+
+    private Format() { }
+
+    /** One decimal place, e.g. 12.5 */
+    public static String num(double value) {
+        return String.format(Locale.US, "%.1f", value);
+    }
+
+    /** 1 -> "1st", 2 -> "2nd", 3 -> "3rd", 4 -> "4th", ... */
+    public static String ordinal(int n) {
+        if (n % 100 >= 11 && n % 100 <= 13) return n + "th";
+        switch (n % 10) {
+            case 1:  return n + "st";
+            case 2:  return n + "nd";
+            case 3:  return n + "rd";
+            default: return n + "th";
+        }
+    }
+}

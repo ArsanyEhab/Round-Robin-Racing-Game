@@ -1,0 +1,269 @@
+================ INITIAL RACE CONFIGURATION ================
+Cars ............... 4
+Finish line ........ 100 units
+Time quantum ....... 3 simulation steps per turn (1 step = 1 move, 0 ms real time)
+Bonus features ..... OFF
+End condition ...... stop immediately when the winner is found
+Random seed ........ 1
+Cars (all start at position 0):
+   Car A  base speed = 4.0 units/step
+   Car B  base speed = 3.6 units/step
+   Car C  base speed = 4.4 units/step
+   Car D  base speed = 3.2 units/step
+Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
+============================================================
+   Starting grid | cycle 0 | last turn: - | weather: Clear | finish = 100.0
+    Car A  |>.................................................|    0.0  WAITING  
+    Car B  |>.................................................|    0.0  WAITING  
+    Car C  |>.................................................|    0.0  WAITING  
+    Car D  |>.................................................|    0.0  WAITING  
+
+===== Round-Robin cycle 1 =====
+[cycle 1] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 1] Car A yields the turn: 0.0 -> 12.0 (+12.0)
+   Track | cycle 1 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |======>...........................................|   12.0  WAITING  
+    Car B  |>.................................................|    0.0  WAITING  
+    Car C  |>.................................................|    0.0  WAITING  
+    Car D  |>.................................................|    0.0  WAITING  
+[cycle 1] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 1] Car B yields the turn: 0.0 -> 10.8 (+10.8)
+   Track | cycle 1 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |======>...........................................|   12.0  WAITING  
+  > Car B  |=====>............................................|   10.8  WAITING  
+    Car C  |>.................................................|    0.0  WAITING  
+    Car D  |>.................................................|    0.0  WAITING  
+[cycle 1] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 1] Car C yields the turn: 0.0 -> 13.2 (+13.2)
+   Track | cycle 1 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |======>...........................................|   12.0  WAITING  
+    Car B  |=====>............................................|   10.8  WAITING  
+  > Car C  |======>...........................................|   13.2  WAITING  
+    Car D  |>.................................................|    0.0  WAITING  
+[cycle 1] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 1] Car D yields the turn: 0.0 -> 9.6 (+9.6)
+   Track | cycle 1 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |======>...........................................|   12.0  WAITING  
+    Car B  |=====>............................................|   10.8  WAITING  
+    Car C  |======>...........................................|   13.2  WAITING  
+  > Car D  |=====>............................................|    9.6  WAITING  
+
+===== Round-Robin cycle 2 =====
+[cycle 2] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 2] Car A yields the turn: 12.0 -> 24.0 (+12.0)
+   Track | cycle 2 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |============>.....................................|   24.0  WAITING  
+    Car B  |=====>............................................|   10.8  WAITING  
+    Car C  |======>...........................................|   13.2  WAITING  
+    Car D  |=====>............................................|    9.6  WAITING  
+[cycle 2] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 2] Car B yields the turn: 10.8 -> 21.6 (+10.8)
+   Track | cycle 2 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |============>.....................................|   24.0  WAITING  
+  > Car B  |===========>......................................|   21.6  WAITING  
+    Car C  |======>...........................................|   13.2  WAITING  
+    Car D  |=====>............................................|    9.6  WAITING  
+[cycle 2] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 2] Car C yields the turn: 13.2 -> 26.4 (+13.2)
+   Track | cycle 2 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |============>.....................................|   24.0  WAITING  
+    Car B  |===========>......................................|   21.6  WAITING  
+  > Car C  |=============>....................................|   26.4  WAITING  
+    Car D  |=====>............................................|    9.6  WAITING  
+[cycle 2] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 2] Car D yields the turn: 9.6 -> 19.2 (+9.6)
+   Track | cycle 2 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |============>.....................................|   24.0  WAITING  
+    Car B  |===========>......................................|   21.6  WAITING  
+    Car C  |=============>....................................|   26.4  WAITING  
+  > Car D  |=========>........................................|   19.2  WAITING  
+
+===== Round-Robin cycle 3 =====
+[cycle 3] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 3] Car A yields the turn: 24.0 -> 36.0 (+12.0)
+   Track | cycle 3 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |==================>...............................|   36.0  WAITING  
+    Car B  |===========>......................................|   21.6  WAITING  
+    Car C  |=============>....................................|   26.4  WAITING  
+    Car D  |=========>........................................|   19.2  WAITING  
+[cycle 3] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 3] Car B yields the turn: 21.6 -> 32.4 (+10.8)
+   Track | cycle 3 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |==================>...............................|   36.0  WAITING  
+  > Car B  |================>.................................|   32.4  WAITING  
+    Car C  |=============>....................................|   26.4  WAITING  
+    Car D  |=========>........................................|   19.2  WAITING  
+[cycle 3] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 3] Car C yields the turn: 26.4 -> 39.6 (+13.2)
+   Track | cycle 3 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |==================>...............................|   36.0  WAITING  
+    Car B  |================>.................................|   32.4  WAITING  
+  > Car C  |===================>..............................|   39.6  WAITING  
+    Car D  |=========>........................................|   19.2  WAITING  
+[cycle 3] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 3] Car D yields the turn: 19.2 -> 28.8 (+9.6)
+   Track | cycle 3 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |==================>...............................|   36.0  WAITING  
+    Car B  |================>.................................|   32.4  WAITING  
+    Car C  |===================>..............................|   39.6  WAITING  
+  > Car D  |==============>...................................|   28.8  WAITING  
+
+===== Round-Robin cycle 4 =====
+[cycle 4] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 4] Car A yields the turn: 36.0 -> 48.0 (+12.0)
+   Track | cycle 4 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |========================>.........................|   48.0  WAITING  
+    Car B  |================>.................................|   32.4  WAITING  
+    Car C  |===================>..............................|   39.6  WAITING  
+    Car D  |==============>...................................|   28.8  WAITING  
+[cycle 4] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 4] Car B yields the turn: 32.4 -> 43.2 (+10.8)
+   Track | cycle 4 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |========================>.........................|   48.0  WAITING  
+  > Car B  |=====================>............................|   43.2  WAITING  
+    Car C  |===================>..............................|   39.6  WAITING  
+    Car D  |==============>...................................|   28.8  WAITING  
+[cycle 4] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 4] Car C yields the turn: 39.6 -> 52.8 (+13.2)
+   Track | cycle 4 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |========================>.........................|   48.0  WAITING  
+    Car B  |=====================>............................|   43.2  WAITING  
+  > Car C  |==========================>.......................|   52.8  WAITING  
+    Car D  |==============>...................................|   28.8  WAITING  
+[cycle 4] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 4] Car D yields the turn: 28.8 -> 38.4 (+9.6)
+   Track | cycle 4 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |========================>.........................|   48.0  WAITING  
+    Car B  |=====================>............................|   43.2  WAITING  
+    Car C  |==========================>.......................|   52.8  WAITING  
+  > Car D  |===================>..............................|   38.4  WAITING  
+
+===== Round-Robin cycle 5 =====
+[cycle 5] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 5] Car A yields the turn: 48.0 -> 60.0 (+12.0)
+   Track | cycle 5 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |=============================>....................|   60.0  WAITING  
+    Car B  |=====================>............................|   43.2  WAITING  
+    Car C  |==========================>.......................|   52.8  WAITING  
+    Car D  |===================>..............................|   38.4  WAITING  
+[cycle 5] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 5] Car B yields the turn: 43.2 -> 54.0 (+10.8)
+   Track | cycle 5 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |=============================>....................|   60.0  WAITING  
+  > Car B  |==========================>.......................|   54.0  WAITING  
+    Car C  |==========================>.......................|   52.8  WAITING  
+    Car D  |===================>..............................|   38.4  WAITING  
+[cycle 5] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 5] Car C yields the turn: 52.8 -> 66.0 (+13.2)
+   Track | cycle 5 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |=============================>....................|   60.0  WAITING  
+    Car B  |==========================>.......................|   54.0  WAITING  
+  > Car C  |================================>.................|   66.0  WAITING  
+    Car D  |===================>..............................|   38.4  WAITING  
+[cycle 5] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 5] Car D yields the turn: 38.4 -> 48.0 (+9.6)
+   Track | cycle 5 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |=============================>....................|   60.0  WAITING  
+    Car B  |==========================>.......................|   54.0  WAITING  
+    Car C  |================================>.................|   66.0  WAITING  
+  > Car D  |========================>.........................|   48.0  WAITING  
+
+===== Round-Robin cycle 6 =====
+[cycle 6] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 6] Car A yields the turn: 60.0 -> 72.0 (+12.0)
+   Track | cycle 6 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |===================================>..............|   72.0  WAITING  
+    Car B  |==========================>.......................|   54.0  WAITING  
+    Car C  |================================>.................|   66.0  WAITING  
+    Car D  |========================>.........................|   48.0  WAITING  
+[cycle 6] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 6] Car B yields the turn: 54.0 -> 64.8 (+10.8)
+   Track | cycle 6 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |===================================>..............|   72.0  WAITING  
+  > Car B  |================================>.................|   64.8  WAITING  
+    Car C  |================================>.................|   66.0  WAITING  
+    Car D  |========================>.........................|   48.0  WAITING  
+[cycle 6] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 6] Car C yields the turn: 66.0 -> 79.2 (+13.2)
+   Track | cycle 6 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |===================================>..............|   72.0  WAITING  
+    Car B  |================================>.................|   64.8  WAITING  
+  > Car C  |=======================================>..........|   79.2  WAITING  
+    Car D  |========================>.........................|   48.0  WAITING  
+[cycle 6] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 6] Car D yields the turn: 48.0 -> 57.6 (+9.6)
+   Track | cycle 6 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |===================================>..............|   72.0  WAITING  
+    Car B  |================================>.................|   64.8  WAITING  
+    Car C  |=======================================>..........|   79.2  WAITING  
+  > Car D  |============================>.....................|   57.6  WAITING  
+
+===== Round-Robin cycle 7 =====
+[cycle 7] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 7] Car A yields the turn: 72.0 -> 84.0 (+12.0)
+   Track | cycle 7 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |=========================================>........|   84.0  WAITING  
+    Car B  |================================>.................|   64.8  WAITING  
+    Car C  |=======================================>..........|   79.2  WAITING  
+    Car D  |============================>.....................|   57.6  WAITING  
+[cycle 7] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 7] Car B yields the turn: 64.8 -> 75.6 (+10.8)
+   Track | cycle 7 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |=========================================>........|   84.0  WAITING  
+  > Car B  |=====================================>............|   75.6  WAITING  
+    Car C  |=======================================>..........|   79.2  WAITING  
+    Car D  |============================>.....................|   57.6  WAITING  
+[cycle 7] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 7] Car C yields the turn: 79.2 -> 92.4 (+13.2)
+   Track | cycle 7 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |=========================================>........|   84.0  WAITING  
+    Car B  |=====================================>............|   75.6  WAITING  
+  > Car C  |=============================================>....|   92.4  WAITING  
+    Car D  |============================>.....................|   57.6  WAITING  
+[cycle 7] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 7] Car D yields the turn: 57.6 -> 67.2 (+9.6)
+   Track | cycle 7 | last turn: Car D | weather: Clear | finish = 100.0
+    Car A  |=========================================>........|   84.0  WAITING  
+    Car B  |=====================================>............|   75.6  WAITING  
+    Car C  |=============================================>....|   92.4  WAITING  
+  > Car D  |=================================>................|   67.2  WAITING  
+
+===== Round-Robin cycle 8 =====
+[cycle 8] Scheduler -> Car A gets the turn (quantum = 3 steps)
+[cycle 8] Car A yields the turn: 84.0 -> 96.0 (+12.0)
+   Track | cycle 8 | last turn: Car A | weather: Clear | finish = 100.0
+  > Car A  |===============================================>..|   96.0  WAITING  
+    Car B  |=====================================>............|   75.6  WAITING  
+    Car C  |=============================================>....|   92.4  WAITING  
+    Car D  |=================================>................|   67.2  WAITING  
+[cycle 8] Scheduler -> Car B gets the turn (quantum = 3 steps)
+[cycle 8] Car B yields the turn: 75.6 -> 86.4 (+10.8)
+   Track | cycle 8 | last turn: Car B | weather: Clear | finish = 100.0
+    Car A  |===============================================>..|   96.0  WAITING  
+  > Car B  |==========================================>.......|   86.4  WAITING  
+    Car C  |=============================================>....|   92.4  WAITING  
+    Car D  |=================================>................|   67.2  WAITING  
+[cycle 8] Scheduler -> Car C gets the turn (quantum = 3 steps)
+[cycle 8] *** Car C crosses the finish line first and WINS! ***
+[cycle 8] Car C yields the turn: 92.4 -> 100.0 (+7.6)
+   Track | cycle 8 | last turn: Car C | weather: Clear | finish = 100.0
+    Car A  |===============================================>..|   96.0  WAITING  
+    Car B  |==========================================>.......|   86.4  WAITING  
+  > Car C  |=================================================>|  100.0  FINISHED 
+    Car D  |=================================>................|   67.2  WAITING  
+[cycle 8] Race FINISHED - winner found, simulation stops immediately (stop-at-winner mode)
+
+======================= RACE RESULTS =======================
+Winner: Car C
+(Simulation stopped immediately after the winner was found)
+
+Place  Car      Final position  Finish cycle Turns 
+------------------------------------------------------------
+1st    Car C    100.0           8            8     
+DNF    Car A    96.0            -            8     
+DNF    Car B    86.4            -            8     
+DNF    Car D    67.2            -            7     
+------------------------------------------------------------
+Round-Robin cycles: 8   |   Turns given: 31
+Thread cleanup: 4 worker thread(s) joined - ALL TERMINATED SAFELY
+============================================================

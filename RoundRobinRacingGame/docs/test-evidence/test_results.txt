@@ -1,0 +1,43 @@
+
+T1 Normal race - turns follow the cyclic Round-Robin order
+  First 9 turns: Car A, Car B, Car C, Car A, Car B, Car C, Car A, Car B, Car C
+  Cycles checked: 10, every cycle = remaining cars in order A,B,C
+  PASS - turn order is cyclic in every cycle
+
+T2 Different time quantum - progress per turn changes
+  quantum = 1 steps -> Car A moved 4.0 units in its first turn (expected 4.0), race took 28 cycles
+  quantum = 3 steps -> Car A moved 12.0 units in its first turn (expected 12.0), race took 10 cycles
+  quantum = 6 steps -> Car A moved 24.0 units in its first turn (expected 24.0), race took 5 cycles
+  PASS - distance per turn = quantum x base speed
+
+T3 Car finishes early - it is skipped in later cycles
+  Car A finished in cycle 3; race lasted 14 cycles
+  Turns given to Car A after it finished: 0
+  PASS - finished car is never scheduled again
+
+T4 Simultaneous access - shared data is updated safely
+  Car B tries to move without the turn -> NOT_YOUR_TURN, position stays 0.0
+  30 races x 8 car threads: max cars RUNNING at the same time = 1, rejected updates = 0
+  PASS - mutual exclusion holds (exactly one car moves at a time)
+
+T5 Race termination - scheduling stops at the ending condition
+  stop-at-winner: winner = Car C, last turn given to Car C, cars finished = 1
+  stop request after 400 ms: race status = STOPPED after 2 cycle(s), cars finished = 0
+  PASS - no turns are given after the ending condition
+
+T6 Thread cleanup - all threads are joined
+  CarThread-Car-A alive after race: false
+  CarThread-Car-B alive after race: false
+  CarThread-Car-C alive after race: false
+  CarThread-Car-D alive after race: false
+  CarThread-Car-E alive after race: false
+  WeatherThread alive after race: false
+  PASS - 5 car threads + 1 weather thread all terminated
+
+T7 (bonus) Obstacles, boosts, weather and random events - 40 races
+  40 races finished in 7467 ms, turns lost to rocks/breakdowns: 482
+  PASS - bonus races always finish; blocked cars lose turns
+
+=========================================
+ Tests passed: 7 / 7
+=========================================

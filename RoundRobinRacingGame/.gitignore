@@ -1,0 +1,6 @@
+out/
+out-test/
+sources.txt
+*.class
+.idea/
+*.iml
