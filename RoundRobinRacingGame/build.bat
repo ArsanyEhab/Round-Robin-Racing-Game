@@ -1,5 +1,5 @@
 @echo off
-REM Compiles the game into RoundRobinRace.jar (needs JDK 11 or newer).
+REM Compiles the game into RoundRobinRace.jar (needs JDK 17 or newer).
 cd /d "%~dp0"
 if exist out rmdir /s /q out
 mkdir out

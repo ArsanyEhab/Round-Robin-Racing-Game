@@ -1,81 +1,47 @@
 package racegame;
 
-import racegame.config.RaceConfig;
-import racegame.core.RaceGame;
-import racegame.model.RaceResult;
-import racegame.ui.console.ConsoleSetup;
-import racegame.ui.console.ConsoleView;
-import racegame.ui.gui.RaceWindow;
-
 import java.awt.GraphicsEnvironment;
-import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
-/**
- * Entry point. In both modes the MAIN thread is the Round-Robin scheduler:
- * {@link RaceGame#run()} executes the scheduler loop on the calling thread.
- */
+/** Entry point. In both modes the MAIN thread runs the Round-Robin scheduler. */
 public final class Main {
 
-    private Main() { }
-
-    public static void main(String[] args) {
-        Locale.setDefault(Locale.US);   // same number format on every computer
-
-        if (Arrays.asList(args).contains("--help")) {
-            System.out.println(RaceConfig.usage());
+    public static void main(String[] args) throws InterruptedException {
+        Locale.setDefault(Locale.US);                    // "12.5", never "12,5"
+        if (List.of(args).contains("--help")) {
+            System.out.println(Config.USAGE);
             return;
         }
-        RaceConfig config;
+        Config config;
         try {
-            config = RaceConfig.fromArgs(args);
+            config = Config.parse(args);
         } catch (IllegalArgumentException e) {
-            System.err.println("Error: " + e.getMessage());
-            System.err.println(RaceConfig.usage());
+            System.err.println("Error: " + e.getMessage() + "\n" + Config.USAGE);
             System.exit(1);
             return;
         }
-        if (config.isGuiMode() && GraphicsEnvironment.isHeadless()) {
+        if (config.gui && GraphicsEnvironment.isHeadless()) {
             System.out.println("No display available - switching to console mode.");
-            config.setGuiMode(false);
+            config.gui = false;
         }
 
-        try {
-            if (config.isGuiMode()) {
-                runWithGui(config);
-            } else {
-                runInConsole(config);
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            System.err.println("Interrupted - exiting.");
+        if (!config.gui) {
+            if (config.ask) ConsoleView.ask(config);
+            Scheduler scheduler = new Scheduler(config);
+            scheduler.state().addListener(new ConsoleView());
+            System.out.println(ConsoleView.results(scheduler.run()));   // main thread = scheduler
+            return;
         }
-    }
 
-    private static void runInConsole(RaceConfig config) throws InterruptedException {
-        if (config.isInteractive()) {
-            new ConsoleSetup().askUser(config);
-        }
-        ConsoleView console = new ConsoleView();
-        RaceGame game = new RaceGame(config);
-        game.addListener(console);
-
-        RaceResult result = game.run();          // the main thread is the scheduler
-        console.printResults(result);
-    }
-
-    private static void runWithGui(RaceConfig defaults) throws InterruptedException {
-        RaceWindow window = RaceWindow.open(defaults);
+        RaceWindow window = RaceWindow.open(config);
         while (true) {
-            RaceConfig config = window.waitForStartRequest();   // main thread sleeps until "Start"
-            ConsoleView console = new ConsoleView();             // console log = evidence for the report
-            RaceGame game = new RaceGame(config);
-            game.addListener(console);
-            game.addListener(window);
-            window.attachGame(game);
-
-            RaceResult result = game.run();      // the main thread is the scheduler
-            console.printResults(result);
+            Scheduler scheduler = new Scheduler(window.waitForStart());  // sleeps until "Start" is pressed
+            scheduler.state().addListener(new ConsoleView());
+            scheduler.state().addListener(window);
+            window.attach(scheduler);
+            Scheduler.Result result = scheduler.run();                  // main thread = scheduler
+            System.out.println(ConsoleView.results(result));
             window.showResults(result);
         }
     }

@@ -15,7 +15,7 @@ separate Weather thread changes, random breakdowns and nitro boosts, and an anim
 
 | Item | Version |
 |------|---------|
-| Java Development Kit (JDK) | **11 or newer** (tested with JDK 21) |
+| Java Development Kit (JDK) | **17 or newer** (tested with JDK 21) |
 | Operating system | Windows, Linux or macOS |
 | Extra libraries | none (only the standard Java library and Swing) |
 
@@ -51,7 +51,7 @@ java -cp out racegame.Main --console            # console
 ### In an IDE (IntelliJ IDEA / NetBeans / Eclipse)
 1. Open the project folder.
 2. Mark `src` as the *Sources Root* (and `test` as the *Test Sources Root*).
-3. Run `racegame.Main` for the game, or `racegame.tests.RaceTests` for the tests.
+3. Run `racegame.Main` for the game, or `racegame.RaceTests` for the tests.
 
 ---
 
@@ -114,32 +114,30 @@ The console version prints the same log and redraws a text track after every tur
 
 ## 5. Project structure
 
+All code is in one package, `racegame`: 13 short files (about 1,200 lines) plus one test file.
+
 ```
 RoundRobinRacingGame/
 ├── src/racegame/
-│   ├── Main.java                    entry point (main thread = scheduler)
-│   ├── config/RaceConfig.java       all settings + command-line parsing
-│   ├── core/
-│   │   ├── RaceState.java           SHARED DATA + mutex + condition variables (monitor)
-│   │   ├── RaceRules.java           movement rule and bonus mechanics
-│   │   ├── RaceGame.java            builds and runs one race
-│   │   └── CarFactory.java          creates the cars (names, speeds)
-│   ├── threads/
-│   │   ├── RoundRobinScheduler.java the Round-Robin loop, thread start/join
-│   │   ├── CarThread.java           one thread per car
-│   │   └── WeatherThread.java       bonus: changes the weather periodically
-│   ├── model/                       Car, Track, Obstacle, BoostZone, Weather, statuses, snapshots, results
-│   ├── events/                      RaceEvent, RaceEventType, RaceListener (observer)
-│   ├── ui/console/                  ConsoleView, ConsoleSetup
-│   ├── ui/gui/                      RaceWindow, TrackPanel, SchedulerPanel, SetupPanel
-│   ├── ui/ResultFormatter.java      final results table
-│   └── util/Format.java             number formatting
-├── test/racegame/tests/RaceTests.java   automated test cases T1-T7
+│   ├── Main.java           entry point (main thread = scheduler)
+│   ├── Config.java         settings, validation, command-line parsing
+│   ├── Scheduler.java      Round-Robin loop, starts + joins all threads
+│   ├── CarThread.java      one thread per car
+│   ├── WeatherThread.java  bonus: changes the weather periodically
+│   ├── RaceState.java      SHARED DATA + lock + condition variables (monitor), movement + bonus rules
+│   ├── Car.java            car data + Car.Status enum
+│   ├── Track.java          finish line, boost zones, obstacles, Track.Weather enum
+│   ├── Snapshot.java       immutable copy of the race for the views
+│   ├── RaceListener.java   observer interface + Event enum
+│   ├── ConsoleView.java    text log and track, results table, interactive setup
+│   ├── RaceWindow.java     Swing window: settings, Start/Stop, scheduler panel, log
+│   └── TrackPanel.java     draws the race
+├── test/racegame/RaceTests.java   automated test cases T1-T7
 ├── docs/
-│   ├── report/                      project report (Word)
-│   ├── diagrams/                    flow diagram + class diagram (.drawio and .png)
-│   ├── screenshots/                 GUI screenshots
-│   └── test-evidence/               saved test output and console runs
+│   ├── report/             project report (Word)
+│   ├── diagrams/           flow diagram + class diagram (.drawio and .png)
+│   ├── screenshots/        GUI and console screenshots
+│   └── test-evidence/      saved test output and console runs
 ├── build.sh / build.bat
 ├── run.sh / run.bat
 └── test.sh / test.bat
@@ -182,9 +180,9 @@ Saved output is in `docs/test-evidence/`.
 
 | Member | Responsibility |
 |--------|----------------|
-| _Name 1_ | Scheduler and synchronization (`RoundRobinScheduler`, `RaceState`) |
-| _Name 2_ | Car threads and movement rules (`CarThread`, `RaceRules`) |
-| _Name 3_ | Bonus features (`WeatherThread`, obstacles, boost zones, events) |
-| _Name 4_ | GUI (`ui/gui`) |
-| _Name 5_ | Console view, configuration and README |
+| _Name 1_ | Scheduler and synchronization (`Scheduler`, `RaceState`) |
+| _Name 2_ | Car threads and movement rule (`CarThread`, `RaceState`) |
+| _Name 3_ | Bonus features (`WeatherThread`, `Track`, bonus rules) |
+| _Name 4_ | GUI (`RaceWindow`, `TrackPanel`) |
+| _Name 5_ | Console view, configuration and README (`ConsoleView`, `Config`) |
 | _Name 6_ | Testing (`RaceTests`), report and screenshots |

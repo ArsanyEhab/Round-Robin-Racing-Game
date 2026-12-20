@@ -6,4 +6,4 @@ mkdir out-test
 dir /s /b src\*.java test\*.java > sources.txt
 javac -encoding UTF-8 -d out-test @sources.txt || exit /b 1
 del sources.txt
-java -cp out-test racegame.tests.RaceTests
+java -cp out-test racegame.RaceTests

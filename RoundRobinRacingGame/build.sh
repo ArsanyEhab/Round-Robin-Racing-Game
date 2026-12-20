@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compiles the game into RoundRobinRace.jar (needs JDK 11 or newer).
+# Compiles the game into RoundRobinRace.jar (needs JDK 17 or newer).
 set -e
 cd "$(dirname "$0")"
 rm -rf out

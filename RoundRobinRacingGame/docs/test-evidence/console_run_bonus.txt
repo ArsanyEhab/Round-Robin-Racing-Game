@@ -1,24 +1,20 @@
 ================ INITIAL RACE CONFIGURATION ================
-Cars ............... 4
-Finish line ........ 100 units
-Time quantum ....... 3 simulation steps per turn (1 step = 1 move, 20 ms real time)
-Bonus features ..... ON (obstacles, boost zones, weather, random events)
-End condition ...... all cars complete the race
-Random seed ........ 11
+Cars ............. 4
+Finish line ...... 100 units
+Time quantum ..... 3 simulation steps per turn (1 step = 1 move, 20 ms real time)
+Bonus features ... ON (obstacles, boost zones, weather thread, random events)
+End condition .... all cars complete the race
+Random seed ...... 11
 Cars (all start at position 0):
-   Car A  base speed = 4.0 units/step
-   Car B  base speed = 3.6 units/step
-   Car C  base speed = 4.4 units/step
-   Car D  base speed = 3.2 units/step
-Boost zones: [27.3-37.3 x1.5] [59.3-69.3 x1.5]
-Obstacles (per lane):
-   Car A:  Rock @ 34.7  Rock @ 86.8
-   Car B:  Rock @ 13.6  Oil spill @ 69.8
-   Car C:  Oil spill @ 24.8  Oil spill @ 66.7
-   Car D:  Rock @ 35.7  Rock @ 66.7
+   Car A  speed = 4.0 units/step   ROCK @ 34.7   ROCK @ 86.8
+   Car B  speed = 3.6 units/step   ROCK @ 13.6   OIL @ 69.8
+   Car C  speed = 4.4 units/step   OIL @ 24.8   OIL @ 66.7
+   Car D  speed = 3.2 units/step   ROCK @ 35.7   ROCK @ 66.7
+Boost zone 27.3 - 37.3 (x1.5)
+Boost zone 59.3 - 69.3 (x1.5)
 Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
 ============================================================
-   Starting grid | cycle 0 | last turn: - | weather: Clear | finish = 100.0
+   Track | cycle 0 | last turn: - | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |>................R.........................R......|    0.0  WAITING  
     Car B  |>......R..........................o...............|    0.0  WAITING  
@@ -27,32 +23,32 @@ Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
 
 ===== Round-Robin cycle 1 =====
 [cycle 1] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 1] Car A yields the turn: 0.0 -> 12.0 (+12.0)
-   Track | cycle 1 | last turn: Car A | weather: Clear | finish = 100.0
+[cycle 1] Car A yields: 0.0 -> 12.0 (+12.0)
+   Track | cycle 1 | last turn: Car A | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
   > Car A  |======>..........R.........................R......|   12.0  WAITING  
     Car B  |>......R..........................o...............|    0.0  WAITING  
     Car C  |>...........o....................o................|    0.0  WAITING  
     Car D  |>................R...............R................|    0.0  WAITING  
 [cycle 1] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 1] Car B yields the turn: 0.0 -> 10.8 (+10.8)
-   Track | cycle 1 | last turn: Car B | weather: Clear | finish = 100.0
+[cycle 1] Car B yields: 0.0 -> 10.8 (+10.8)
+   Track | cycle 1 | last turn: Car B | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |======>..........R.........................R......|   12.0  WAITING  
   > Car B  |=====>.R..........................o...............|   10.8  WAITING  
     Car C  |>...........o....................o................|    0.0  WAITING  
     Car D  |>................R...............R................|    0.0  WAITING  
 [cycle 1] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 1] Car C yields the turn: 0.0 -> 13.2 (+13.2)
-   Track | cycle 1 | last turn: Car C | weather: Clear | finish = 100.0
+[cycle 1] Car C yields: 0.0 -> 13.2 (+13.2)
+   Track | cycle 1 | last turn: Car C | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |======>..........R.........................R......|   12.0  WAITING  
     Car B  |=====>.R..........................o...............|   10.8  WAITING  
   > Car C  |======>.....o....................o................|   13.2  WAITING  
     Car D  |>................R...............R................|    0.0  WAITING  
 [cycle 1] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 1] Car D yields the turn: 0.0 -> 9.6 (+9.6)
-   Track | cycle 1 | last turn: Car D | weather: Clear | finish = 100.0
+[cycle 1] Car D yields: 0.0 -> 9.6 (+9.6)
+   Track | cycle 1 | last turn: Car D | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |======>..........R.........................R......|   12.0  WAITING  
     Car B  |=====>.R..........................o...............|   10.8  WAITING  
@@ -61,34 +57,34 @@ Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
 
 ===== Round-Robin cycle 2 =====
 [cycle 2] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 2] Car A yields the turn: 12.0 -> 24.0 (+12.0)
-   Track | cycle 2 | last turn: Car A | weather: Clear | finish = 100.0
+[cycle 2] Car A yields: 12.0 -> 24.0 (+12.0)
+   Track | cycle 2 | last turn: Car A | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
   > Car A  |============>....R.........................R......|   24.0  WAITING  
     Car B  |=====>.R..........................o...............|   10.8  WAITING  
     Car C  |======>.....o....................o................|   13.2  WAITING  
     Car D  |=====>...........R...............R................|    9.6  WAITING  
 [cycle 2] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 2]    * Car B hits a ROCK at 13.6 -> turn ends and it loses its next turn
-[cycle 2] Car B yields the turn: 10.8 -> 14.4 (+3.6)
-   Track | cycle 2 | last turn: Car B | weather: Clear | finish = 100.0
+[cycle 2]    * Car B hits a ROCK at 13.6 -> turn ends, loses next turn
+[cycle 2] Car B yields: 10.8 -> 14.4 (+3.6)
+   Track | cycle 2 | last turn: Car B | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |============>....R.........................R......|   24.0  WAITING  
   > Car B  |=======>..........................o...............|   14.4  BLOCKED  [SKIP x1]
     Car C  |======>.....o....................o................|   13.2  WAITING  
     Car D  |=====>...........R...............R................|    9.6  WAITING  
 [cycle 2] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 2]    * Car C hits an OIL SPILL at 24.8 -> speed halved for 3 steps
-[cycle 2] Car C yields the turn: 13.2 -> 26.4 (+13.2)
-   Track | cycle 2 | last turn: Car C | weather: Clear | finish = 100.0
+[cycle 2]    * Car C hits an OIL SPILL at 24.8 -> half speed for 3 steps
+[cycle 2] Car C yields: 13.2 -> 26.4 (+13.2)
+   Track | cycle 2 | last turn: Car C | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |============>....R.........................R......|   24.0  WAITING  
     Car B  |=======>..........................o...............|   14.4  BLOCKED  [SKIP x1]
   > Car C  |=============>...................o................|   26.4  WAITING  [SLOWED]
     Car D  |=====>...........R...............R................|    9.6  WAITING  
 [cycle 2] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 2] Car D yields the turn: 9.6 -> 19.2 (+9.6)
-   Track | cycle 2 | last turn: Car D | weather: Clear | finish = 100.0
+[cycle 2] Car D yields: 9.6 -> 19.2 (+9.6)
+   Track | cycle 2 | last turn: Car D | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |============>....R.........................R......|   24.0  WAITING  
     Car B  |=======>..........................o...............|   14.4  BLOCKED  [SKIP x1]
@@ -98,63 +94,63 @@ Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
 ===== Round-Robin cycle 3 =====
 [cycle 3] Scheduler -> Car A gets the turn (quantum = 3 steps)
 [cycle 3]    * Car A enters a BOOST ZONE (x1.5 speed)
-[cycle 3] WEATHER changes to Rain (all cars: speed x0.75)
-[cycle 3]    * Car A adapts to Rain (speed x0.75)
-[cycle 3]    * Car A hits a ROCK at 34.7 -> turn ends and it loses its next turn
-[cycle 3] Car A yields the turn: 24.0 -> 38.5 (+14.5)
-   Track | cycle 3 | last turn: Car A | weather: Rain | finish = 100.0
+[cycle 3] WEATHER changes to RAIN (all cars: speed x0.75)
+[cycle 3]    * Car A adapts to RAIN (speed x0.75)
+[cycle 3]    * Car A hits a ROCK at 34.7 -> turn ends, loses next turn
+[cycle 3] Car A yields: 24.0 -> 37.0 (+13.0)
+   Track | cycle 3 | last turn: Car A | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |===================>.......................R......|   38.5  BLOCKED  [SKIP x1]
+  > Car A  |==================>........................R......|   37.0  BLOCKED  [SKIP x1]
     Car B  |=======>..........................o...............|   14.4  BLOCKED  [SKIP x1]
     Car C  |=============>...................o................|   26.4  WAITING  [SLOWED]
     Car D  |=========>.......R...............R................|   19.2  WAITING  
-[cycle 3] Scheduler skips Car B (BLOCKED: spun out on a rock) - ready again next cycle
+[cycle 3] Scheduler skips Car B (BLOCKED: spun out on a rock)
 [cycle 3] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 3]    * Car C adapts to Rain (speed x0.75)
+[cycle 3]    * Car C adapts to RAIN (speed x0.75)
 [cycle 3]    * Car C enters a BOOST ZONE (x1.5 speed)
-[cycle 3] Car C yields the turn: 26.4 -> 33.0 (+6.6)
-   Track | cycle 3 | last turn: Car C | weather: Rain | finish = 100.0
+[cycle 3] Car C yields: 26.4 -> 33.0 (+6.6)
+   Track | cycle 3 | last turn: Car C | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===================>.......................R......|   38.5  BLOCKED  [SKIP x1]
+    Car A  |==================>........................R......|   37.0  BLOCKED  [SKIP x1]
     Car B  |=======>..........................o...............|   14.4  WAITING  
   > Car C  |================>................o................|   33.0  WAITING  
     Car D  |=========>.......R...............R................|   19.2  WAITING  
 [cycle 3] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 3]    * Car D adapts to Rain (speed x0.75)
-[cycle 3] Car D yields the turn: 19.2 -> 26.4 (+7.2)
-   Track | cycle 3 | last turn: Car D | weather: Rain | finish = 100.0
+[cycle 3]    * Car D adapts to RAIN (speed x0.75)
+[cycle 3] Car D yields: 19.2 -> 26.4 (+7.2)
+   Track | cycle 3 | last turn: Car D | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===================>.......................R......|   38.5  BLOCKED  [SKIP x1]
+    Car A  |==================>........................R......|   37.0  BLOCKED  [SKIP x1]
     Car B  |=======>..........................o...............|   14.4  WAITING  
     Car C  |================>................o................|   33.0  WAITING  
   > Car D  |=============>...R...............R................|   26.4  WAITING  
 
 ===== Round-Robin cycle 4 =====
-[cycle 4] Scheduler skips Car A (BLOCKED: spun out on a rock) - ready again next cycle
+[cycle 4] Scheduler skips Car A (BLOCKED: spun out on a rock)
 [cycle 4] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 4]    * Car B adapts to Rain (speed x0.75)
-[cycle 4] Car B yields the turn: 14.4 -> 22.5 (+8.1)
-   Track | cycle 4 | last turn: Car B | weather: Rain | finish = 100.0
+[cycle 4]    * Car B adapts to RAIN (speed x0.75)
+[cycle 4] Car B yields: 14.4 -> 22.5 (+8.1)
+   Track | cycle 4 | last turn: Car B | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===================>.......................R......|   38.5  WAITING  
+    Car A  |==================>........................R......|   37.0  WAITING  
   > Car B  |===========>......................o...............|   22.5  WAITING  
     Car C  |================>................o................|   33.0  WAITING  
     Car D  |=============>...R...............R................|   26.4  WAITING  
 [cycle 4] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 4] Car C yields the turn: 33.0 -> 44.6 (+11.5)
-   Track | cycle 4 | last turn: Car C | weather: Rain | finish = 100.0
+[cycle 4] Car C yields: 33.0 -> 44.6 (+11.5)
+   Track | cycle 4 | last turn: Car C | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===================>.......................R......|   38.5  WAITING  
+    Car A  |==================>........................R......|   37.0  WAITING  
     Car B  |===========>......................o...............|   22.5  WAITING  
   > Car C  |======================>..........o................|   44.6  WAITING  
     Car D  |=============>...R...............R................|   26.4  WAITING  
 [cycle 4] Scheduler -> Car D gets the turn (quantum = 3 steps)
 [cycle 4]    * Car D enters a BOOST ZONE (x1.5 speed)
-[cycle 4]    * Car D hits a ROCK at 35.7 -> turn ends and it loses its next turn
-[cycle 4] Car D yields the turn: 26.4 -> 36.0 (+9.6)
-   Track | cycle 4 | last turn: Car D | weather: Rain | finish = 100.0
+[cycle 4]    * Car D hits a ROCK at 35.7 -> turn ends, loses next turn
+[cycle 4] Car D yields: 26.4 -> 36.0 (+9.6)
+   Track | cycle 4 | last turn: Car D | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===================>.......................R......|   38.5  WAITING  
+    Car A  |==================>........................R......|   37.0  WAITING  
     Car B  |===========>......................o...............|   22.5  WAITING  
     Car C  |======================>..........o................|   44.6  WAITING  
   > Car D  |==================>..............R................|   36.0  BLOCKED  [SKIP x1]
@@ -162,40 +158,40 @@ Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
 ===== Round-Robin cycle 5 =====
 [cycle 5] Scheduler -> Car A gets the turn (quantum = 3 steps)
 [cycle 5]    * Car A suffers an ENGINE BREAKDOWN -> loses 1 turn(s)
-[cycle 5] Car A yields the turn: 38.5 -> 47.5 (+9.0)
-   Track | cycle 5 | last turn: Car A | weather: Rain | finish = 100.0
+[cycle 5] Car A yields: 37.0 -> 47.5 (+10.5)
+   Track | cycle 5 | last turn: Car A | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
   > Car A  |=======================>...................R......|   47.5  BLOCKED  [SKIP x1]
     Car B  |===========>......................o...............|   22.5  WAITING  
     Car C  |======================>..........o................|   44.6  WAITING  
     Car D  |==================>..............R................|   36.0  BLOCKED  [SKIP x1]
+[cycle 5] WEATHER changes to FOG (all cars: speed x0.6)
 [cycle 5] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 5] WEATHER changes to Fog (all cars: speed x0.6)
-[cycle 5]    * Car B adapts to Fog (speed x0.6)
+[cycle 5]    * Car B adapts to FOG (speed x0.6)
 [cycle 5]    * Car B enters a BOOST ZONE (x1.5 speed)
-[cycle 5] Car B yields the turn: 22.5 -> 29.0 (+6.5)
-   Track | cycle 5 | last turn: Car B | weather: Fog | finish = 100.0
+[cycle 5] Car B yields: 22.5 -> 29.0 (+6.5)
+   Track | cycle 5 | last turn: Car B | weather: FOG | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |=======================>...................R......|   47.5  BLOCKED  [SKIP x1]
   > Car B  |==============>...................o...............|   29.0  WAITING  
     Car C  |======================>..........o................|   44.6  WAITING  
     Car D  |==================>..............R................|   36.0  BLOCKED  [SKIP x1]
 [cycle 5] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 5]    * Car C adapts to Fog (speed x0.6)
-[cycle 5] Car C yields the turn: 44.6 -> 52.5 (+7.9)
-   Track | cycle 5 | last turn: Car C | weather: Fog | finish = 100.0
+[cycle 5]    * Car C adapts to FOG (speed x0.6)
+[cycle 5] Car C yields: 44.6 -> 52.5 (+7.9)
+   Track | cycle 5 | last turn: Car C | weather: FOG | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |=======================>...................R......|   47.5  BLOCKED  [SKIP x1]
     Car B  |==============>...................o...............|   29.0  WAITING  
   > Car C  |==========================>......o................|   52.5  WAITING  
     Car D  |==================>..............R................|   36.0  BLOCKED  [SKIP x1]
-[cycle 5] Scheduler skips Car D (BLOCKED: spun out on a rock) - ready again next cycle
+[cycle 5] Scheduler skips Car D (BLOCKED: spun out on a rock)
 
 ===== Round-Robin cycle 6 =====
-[cycle 6] Scheduler skips Car A (BLOCKED: engine breakdown) - ready again next cycle
+[cycle 6] Scheduler skips Car A (BLOCKED: engine breakdown)
 [cycle 6] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 6] Car B yields the turn: 29.0 -> 38.7 (+9.7)
-   Track | cycle 6 | last turn: Car B | weather: Fog | finish = 100.0
+[cycle 6] Car B yields: 29.0 -> 38.7 (+9.7)
+   Track | cycle 6 | last turn: Car B | weather: FOG | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |=======================>...................R......|   47.5  WAITING  
   > Car B  |===================>..............o...............|   38.7  WAITING  
@@ -203,17 +199,17 @@ Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
     Car D  |==================>..............R................|   36.0  WAITING  
 [cycle 6] Scheduler -> Car C gets the turn (quantum = 3 steps)
 [cycle 6]    * Car C enters a BOOST ZONE (x1.5 speed)
-[cycle 6] Car C yields the turn: 52.5 -> 60.4 (+7.9)
-   Track | cycle 6 | last turn: Car C | weather: Fog | finish = 100.0
+[cycle 6] Car C yields: 52.5 -> 60.4 (+7.9)
+   Track | cycle 6 | last turn: Car C | weather: FOG | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |=======================>...................R......|   47.5  WAITING  
     Car B  |===================>..............o...............|   38.7  WAITING  
   > Car C  |==============================>..o................|   60.4  WAITING  
     Car D  |==================>..............R................|   36.0  WAITING  
 [cycle 6] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 6]    * Car D adapts to Fog (speed x0.6)
-[cycle 6] Car D yields the turn: 36.0 -> 42.7 (+6.7)
-   Track | cycle 6 | last turn: Car D | weather: Fog | finish = 100.0
+[cycle 6]    * Car D adapts to FOG (speed x0.6)
+[cycle 6] Car D yields: 36.0 -> 42.7 (+6.7)
+   Track | cycle 6 | last turn: Car D | weather: FOG | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |=======================>...................R......|   47.5  WAITING  
     Car B  |===================>..............o...............|   38.7  WAITING  
@@ -222,235 +218,237 @@ Round-Robin order: Car A -> Car B -> Car C -> Car D -> (repeat)
 
 ===== Round-Robin cycle 7 =====
 [cycle 7] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 7]    * Car A adapts to Fog (speed x0.6)
-[cycle 7] Car A yields the turn: 47.5 -> 54.7 (+7.2)
-   Track | cycle 7 | last turn: Car A | weather: Fog | finish = 100.0
+[cycle 7]    * Car A adapts to FOG (speed x0.6)
+[cycle 7] WEATHER changes to RAIN (all cars: speed x0.75)
+[cycle 7]    * Car A adapts to RAIN (speed x0.75)
+[cycle 7] Car A yields: 47.5 -> 55.3 (+7.8)
+   Track | cycle 7 | last turn: Car A | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |===========================>...............R......|   54.7  WAITING  
+  > Car A  |===========================>...............R......|   55.3  WAITING  
     Car B  |===================>..............o...............|   38.7  WAITING  
     Car C  |==============================>..o................|   60.4  WAITING  
     Car D  |=====================>...........R................|   42.7  WAITING  
 [cycle 7] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 7] WEATHER changes to Rain (all cars: speed x0.75)
-[cycle 7]    * Car B adapts to Rain (speed x0.75)
-[cycle 7] Car B yields the turn: 38.7 -> 46.8 (+8.1)
-   Track | cycle 7 | last turn: Car B | weather: Rain | finish = 100.0
+[cycle 7]    * Car B adapts to RAIN (speed x0.75)
+[cycle 7] Car B yields: 38.7 -> 46.8 (+8.1)
+   Track | cycle 7 | last turn: Car B | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===========================>...............R......|   54.7  WAITING  
+    Car A  |===========================>...............R......|   55.3  WAITING  
   > Car B  |=======================>..........o...............|   46.8  WAITING  
     Car C  |==============================>..o................|   60.4  WAITING  
     Car D  |=====================>...........R................|   42.7  WAITING  
 [cycle 7] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 7]    * Car C adapts to Rain (speed x0.75)
-[cycle 7]    * Car C hits an OIL SPILL at 66.7 -> speed halved for 3 steps
-[cycle 7] Car C yields the turn: 60.4 -> 71.9 (+11.6)
-   Track | cycle 7 | last turn: Car C | weather: Rain | finish = 100.0
+[cycle 7]    * Car C adapts to RAIN (speed x0.75)
+[cycle 7]    * Car C hits an OIL SPILL at 66.7 -> half speed for 3 steps
+[cycle 7] Car C yields: 60.4 -> 71.9 (+11.6)
+   Track | cycle 7 | last turn: Car C | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===========================>...............R......|   54.7  WAITING  
+    Car A  |===========================>...............R......|   55.3  WAITING  
     Car B  |=======================>..........o...............|   46.8  WAITING  
   > Car C  |===================================>..............|   71.9  WAITING  [SLOWED]
     Car D  |=====================>...........R................|   42.7  WAITING  
 [cycle 7] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 7]    * Car D adapts to Rain (speed x0.75)
-[cycle 7] Car D yields the turn: 42.7 -> 49.9 (+7.2)
-   Track | cycle 7 | last turn: Car D | weather: Rain | finish = 100.0
+[cycle 7]    * Car D adapts to RAIN (speed x0.75)
+[cycle 7] Car D yields: 42.7 -> 49.9 (+7.2)
+   Track | cycle 7 | last turn: Car D | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |===========================>...............R......|   54.7  WAITING  
+    Car A  |===========================>...............R......|   55.3  WAITING  
     Car B  |=======================>..........o...............|   46.8  WAITING  
     Car C  |===================================>..............|   71.9  WAITING  [SLOWED]
   > Car D  |========================>........R................|   49.9  WAITING  
 
 ===== Round-Robin cycle 8 =====
 [cycle 8] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 8]    * Car A adapts to Rain (speed x0.75)
 [cycle 8]    * Car A enters a BOOST ZONE (x1.5 speed)
-[cycle 8] Car A yields the turn: 54.7 -> 65.2 (+10.5)
-   Track | cycle 8 | last turn: Car A | weather: Rain | finish = 100.0
+[cycle 8] Car A yields: 55.3 -> 65.8 (+10.5)
+   Track | cycle 8 | last turn: Car A | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |================================>..........R......|   65.2  WAITING  
+  > Car A  |================================>..........R......|   65.8  WAITING  
     Car B  |=======================>..........o...............|   46.8  WAITING  
     Car C  |===================================>..............|   71.9  WAITING  [SLOWED]
     Car D  |========================>........R................|   49.9  WAITING  
 [cycle 8] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 8] Car B yields the turn: 46.8 -> 54.9 (+8.1)
-   Track | cycle 8 | last turn: Car B | weather: Rain | finish = 100.0
+[cycle 8] Car B yields: 46.8 -> 54.9 (+8.1)
+   Track | cycle 8 | last turn: Car B | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |================================>..........R......|   65.2  WAITING  
+    Car A  |================================>..........R......|   65.8  WAITING  
   > Car B  |===========================>......o...............|   54.9  WAITING  
     Car C  |===================================>..............|   71.9  WAITING  [SLOWED]
     Car D  |========================>........R................|   49.9  WAITING  
 [cycle 8] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 8] Car C yields the turn: 71.9 -> 78.5 (+6.6)
-   Track | cycle 8 | last turn: Car C | weather: Rain | finish = 100.0
+[cycle 8] Car C yields: 71.9 -> 78.5 (+6.6)
+   Track | cycle 8 | last turn: Car C | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |================================>..........R......|   65.2  WAITING  
+    Car A  |================================>..........R......|   65.8  WAITING  
     Car B  |===========================>......o...............|   54.9  WAITING  
   > Car C  |======================================>...........|   78.5  WAITING  
     Car D  |========================>........R................|   49.9  WAITING  
 [cycle 8] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 8] Car D yields the turn: 49.9 -> 57.1 (+7.2)
-   Track | cycle 8 | last turn: Car D | weather: Rain | finish = 100.0
+[cycle 8] Car D yields: 49.9 -> 57.1 (+7.2)
+   Track | cycle 8 | last turn: Car D | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |================================>..........R......|   65.2  WAITING  
+    Car A  |================================>..........R......|   65.8  WAITING  
     Car B  |===========================>......o...............|   54.9  WAITING  
     Car C  |======================================>...........|   78.5  WAITING  
   > Car D  |============================>....R................|   57.1  WAITING  
 
 ===== Round-Robin cycle 9 =====
 [cycle 9] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 9] WEATHER changes to Clear (all cars: speed x1.0)
-[cycle 9]    * Car A adapts to Clear (speed x1.0)
-[cycle 9] Car A yields the turn: 65.2 -> 77.7 (+12.5)
-   Track | cycle 9 | last turn: Car A | weather: Clear | finish = 100.0
+[cycle 9] WEATHER changes to CLEAR (all cars: speed x1.0)
+[cycle 9]    * Car A adapts to CLEAR (speed x1.0)
+[cycle 9] Car A yields: 65.8 -> 79.8 (+14.0)
+   Track | cycle 9 | last turn: Car A | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |======================================>....R......|   77.7  WAITING  
+  > Car A  |=======================================>...R......|   79.8  WAITING  
     Car B  |===========================>......o...............|   54.9  WAITING  
     Car C  |======================================>...........|   78.5  WAITING  
     Car D  |============================>....R................|   57.1  WAITING  
 [cycle 9] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 9]    * Car B adapts to Clear (speed x1.0)
+[cycle 9]    * Car B adapts to CLEAR (speed x1.0)
 [cycle 9]    * Car B fires NITRO -> double speed for 3 steps
 [cycle 9]    * Car B enters a BOOST ZONE (x1.5 speed)
-[cycle 9]    * Car B hits an OIL SPILL at 69.8 -> speed halved for 3 steps
-[cycle 9] Car B yields the turn: 54.9 -> 76.5 (+21.6)
-   Track | cycle 9 | last turn: Car B | weather: Clear | finish = 100.0
+[cycle 9]    * Car B hits an OIL SPILL at 69.8 -> half speed for 3 steps
+[cycle 9] Car B yields: 54.9 -> 76.5 (+21.6)
+   Track | cycle 9 | last turn: Car B | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |======================================>....R......|   77.7  WAITING  
+    Car A  |=======================================>...R......|   79.8  WAITING  
   > Car B  |=====================================>............|   76.5  WAITING  [NITRO SLOWED]
     Car C  |======================================>...........|   78.5  WAITING  
     Car D  |============================>....R................|   57.1  WAITING  
 [cycle 9] Scheduler -> Car C gets the turn (quantum = 3 steps)
-[cycle 9]    * Car C adapts to Clear (speed x1.0)
-[cycle 9] Car C yields the turn: 78.5 -> 91.7 (+13.2)
-   Track | cycle 9 | last turn: Car C | weather: Clear | finish = 100.0
+[cycle 9]    * Car C adapts to CLEAR (speed x1.0)
+[cycle 9] Car C yields: 78.5 -> 91.7 (+13.2)
+   Track | cycle 9 | last turn: Car C | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |======================================>....R......|   77.7  WAITING  
+    Car A  |=======================================>...R......|   79.8  WAITING  
     Car B  |=====================================>............|   76.5  WAITING  [NITRO SLOWED]
   > Car C  |=============================================>....|   91.7  WAITING  
     Car D  |============================>....R................|   57.1  WAITING  
 [cycle 9] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 9]    * Car D adapts to Clear (speed x1.0)
+[cycle 9]    * Car D adapts to CLEAR (speed x1.0)
 [cycle 9]    * Car D enters a BOOST ZONE (x1.5 speed)
-[cycle 9]    * Car D hits a ROCK at 66.7 -> turn ends and it loses its next turn
-[cycle 9] Car D yields the turn: 57.1 -> 69.9 (+12.8)
-   Track | cycle 9 | last turn: Car D | weather: Clear | finish = 100.0
+[cycle 9]    * Car D hits a ROCK at 66.7 -> turn ends, loses next turn
+[cycle 9] Car D yields: 57.1 -> 69.9 (+12.8)
+   Track | cycle 9 | last turn: Car D | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |======================================>....R......|   77.7  WAITING  
+    Car A  |=======================================>...R......|   79.8  WAITING  
     Car B  |=====================================>............|   76.5  WAITING  [NITRO SLOWED]
     Car C  |=============================================>....|   91.7  WAITING  
   > Car D  |==================================>...............|   69.9  BLOCKED  [SKIP x1]
 
 ===== Round-Robin cycle 10 =====
 [cycle 10] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 10]    * Car A hits a ROCK at 86.8 -> turn ends and it loses its next turn
-[cycle 10] Car A yields the turn: 77.7 -> 89.7 (+12.0)
-   Track | cycle 10 | last turn: Car A | weather: Clear | finish = 100.0
+[cycle 10]    * Car A hits a ROCK at 86.8 -> turn ends, loses next turn
+[cycle 10] Car A yields: 79.8 -> 87.8 (+8.0)
+   Track | cycle 10 | last turn: Car A | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |============================================>.....|   89.7  BLOCKED  [SKIP x1]
+  > Car A  |===========================================>......|   87.8  BLOCKED  [SKIP x1]
     Car B  |=====================================>............|   76.5  WAITING  [NITRO SLOWED]
     Car C  |=============================================>....|   91.7  WAITING  
     Car D  |==================================>...............|   69.9  BLOCKED  [SKIP x1]
 [cycle 10] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 10] Car B yields the turn: 76.5 -> 83.7 (+7.2)
-   Track | cycle 10 | last turn: Car B | weather: Clear | finish = 100.0
+[cycle 10] Car B yields: 76.5 -> 83.7 (+7.2)
+   Track | cycle 10 | last turn: Car B | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |============================================>.....|   89.7  BLOCKED  [SKIP x1]
+    Car A  |===========================================>......|   87.8  BLOCKED  [SKIP x1]
   > Car B  |=========================================>........|   83.7  WAITING  
     Car C  |=============================================>....|   91.7  WAITING  
     Car D  |==================================>...............|   69.9  BLOCKED  [SKIP x1]
 [cycle 10] Scheduler -> Car C gets the turn (quantum = 3 steps)
 [cycle 10] *** Car C crosses the finish line first and WINS! ***
-[cycle 10] Car C yields the turn: 91.7 -> 100.0 (+8.3)
-   Track | cycle 10 | last turn: Car C | weather: Clear | finish = 100.0
+[cycle 10] Car C yields: 91.7 -> 100.0 (+8.3)
+   Track | cycle 10 | last turn: Car C | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |============================================>.....|   89.7  BLOCKED  [SKIP x1]
+    Car A  |===========================================>......|   87.8  BLOCKED  [SKIP x1]
     Car B  |=========================================>........|   83.7  WAITING  
   > Car C  |=================================================>|  100.0  FINISHED 
     Car D  |==================================>...............|   69.9  BLOCKED  [SKIP x1]
-[cycle 10] Scheduler skips Car D (BLOCKED: spun out on a rock) - ready again next cycle
+[cycle 10] Scheduler skips Car D (BLOCKED: spun out on a rock)
 
 ===== Round-Robin cycle 11 =====
-[cycle 11] Scheduler skips Car A (BLOCKED: spun out on a rock) - ready again next cycle
+[cycle 11] Scheduler skips Car A (BLOCKED: spun out on a rock)
 [cycle 11] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 11] Car B yields the turn: 83.7 -> 94.5 (+10.8)
-   Track | cycle 11 | last turn: Car B | weather: Clear | finish = 100.0
+[cycle 11] Car B yields: 83.7 -> 94.5 (+10.8)
+   Track | cycle 11 | last turn: Car B | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |============================================>.....|   89.7  WAITING  
+    Car A  |===========================================>......|   87.8  WAITING  
   > Car B  |==============================================>...|   94.5  WAITING  
     Car C  |=================================================>|  100.0  FINISHED 
     Car D  |==================================>...............|   69.9  WAITING  
 [cycle 11] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 11]    * Car D fires NITRO -> double speed for 3 steps
-[cycle 11] Car D yields the turn: 69.9 -> 79.5 (+9.6)
-   Track | cycle 11 | last turn: Car D | weather: Clear | finish = 100.0
+[cycle 11] Car D yields: 69.9 -> 79.5 (+9.6)
+   Track | cycle 11 | last turn: Car D | weather: CLEAR | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |============================================>.....|   89.7  WAITING  
+    Car A  |===========================================>......|   87.8  WAITING  
     Car B  |==============================================>...|   94.5  WAITING  
     Car C  |=================================================>|  100.0  FINISHED 
-  > Car D  |=======================================>..........|   79.5  WAITING  [NITRO]
+  > Car D  |=======================================>..........|   79.5  WAITING  
 
 ===== Round-Robin cycle 12 =====
 [cycle 12] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 12] WEATHER changes to Rain (all cars: speed x0.75)
-[cycle 12]    * Car A adapts to Rain (speed x0.75)
-[cycle 12] Car A yields the turn: 89.7 -> 98.7 (+9.0)
-   Track | cycle 12 | last turn: Car A | weather: Rain | finish = 100.0
+[cycle 12] WEATHER changes to RAIN (all cars: speed x0.75)
+[cycle 12]    * Car A adapts to RAIN (speed x0.75)
+[cycle 12]    * Car A fires NITRO -> double speed for 3 steps
+[cycle 12] Car A finishes in place 2
+[cycle 12] Car A yields: 87.8 -> 100.0 (+12.2)
+   Track | cycle 12 | last turn: Car A | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |================================================>.|   98.7  WAITING  
+  > Car A  |=================================================>|  100.0  FINISHED 
     Car B  |==============================================>...|   94.5  WAITING  
     Car C  |=================================================>|  100.0  FINISHED 
-    Car D  |=======================================>..........|   79.5  WAITING  [NITRO]
+    Car D  |=======================================>..........|   79.5  WAITING  
 [cycle 12] Scheduler -> Car B gets the turn (quantum = 3 steps)
-[cycle 12]    * Car B adapts to Rain (speed x0.75)
-[cycle 12] Car B finishes in 2nd place
-[cycle 12] Car B yields the turn: 94.5 -> 100.0 (+5.5)
-   Track | cycle 12 | last turn: Car B | weather: Rain | finish = 100.0
+[cycle 12]    * Car B adapts to RAIN (speed x0.75)
+[cycle 12] Car B finishes in place 3
+[cycle 12] Car B yields: 94.5 -> 100.0 (+5.5)
+   Track | cycle 12 | last turn: Car B | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |================================================>.|   98.7  WAITING  
+    Car A  |=================================================>|  100.0  FINISHED 
   > Car B  |=================================================>|  100.0  FINISHED 
     Car C  |=================================================>|  100.0  FINISHED 
-    Car D  |=======================================>..........|   79.5  WAITING  [NITRO]
+    Car D  |=======================================>..........|   79.5  WAITING  
 [cycle 12] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 12]    * Car D adapts to Rain (speed x0.75)
-[cycle 12] Car D yields the turn: 79.5 -> 93.9 (+14.4)
-   Track | cycle 12 | last turn: Car D | weather: Rain | finish = 100.0
+[cycle 12]    * Car D adapts to RAIN (speed x0.75)
+[cycle 12] Car D yields: 79.5 -> 86.7 (+7.2)
+   Track | cycle 12 | last turn: Car D | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
-    Car A  |================================================>.|   98.7  WAITING  
+    Car A  |=================================================>|  100.0  FINISHED 
+    Car B  |=================================================>|  100.0  FINISHED 
+    Car C  |=================================================>|  100.0  FINISHED 
+  > Car D  |==========================================>.......|   86.7  WAITING  
+
+===== Round-Robin cycle 13 =====
+[cycle 13] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 13] Car D yields: 86.7 -> 93.9 (+7.2)
+   Track | cycle 13 | last turn: Car D | weather: RAIN | finish = 100.0
+                         ++++++          ++++++                  (+ boost zone, o oil, R rock)
+    Car A  |=================================================>|  100.0  FINISHED 
     Car B  |=================================================>|  100.0  FINISHED 
     Car C  |=================================================>|  100.0  FINISHED 
   > Car D  |==============================================>...|   93.9  WAITING  
 
-===== Round-Robin cycle 13 =====
-[cycle 13] Scheduler -> Car A gets the turn (quantum = 3 steps)
-[cycle 13] Car A finishes in 3rd place
-[cycle 13] Car A yields the turn: 98.7 -> 100.0 (+1.3)
-   Track | cycle 13 | last turn: Car A | weather: Rain | finish = 100.0
-                         ++++++          ++++++                  (+ boost zone, o oil, R rock)
-  > Car A  |=================================================>|  100.0  FINISHED 
-    Car B  |=================================================>|  100.0  FINISHED 
-    Car C  |=================================================>|  100.0  FINISHED 
-    Car D  |==============================================>...|   93.9  WAITING  
-[cycle 13] Scheduler -> Car D gets the turn (quantum = 3 steps)
-[cycle 13] Car D finishes in 4th place
-[cycle 13] Car D yields the turn: 93.9 -> 100.0 (+6.1)
-   Track | cycle 13 | last turn: Car D | weather: Rain | finish = 100.0
+===== Round-Robin cycle 14 =====
+[cycle 14] Scheduler -> Car D gets the turn (quantum = 3 steps)
+[cycle 14] Car D finishes in place 4
+[cycle 14] Car D yields: 93.9 -> 100.0 (+6.1)
+   Track | cycle 14 | last turn: Car D | weather: RAIN | finish = 100.0
                          ++++++          ++++++                  (+ boost zone, o oil, R rock)
     Car A  |=================================================>|  100.0  FINISHED 
     Car B  |=================================================>|  100.0  FINISHED 
     Car C  |=================================================>|  100.0  FINISHED 
   > Car D  |=================================================>|  100.0  FINISHED 
-[cycle 13] Race FINISHED - all 4 cars crossed the line in 13 cycle(s)
+[cycle 14] Race FINISHED - all cars crossed the line
 
 ======================= RACE RESULTS =======================
 Winner: Car C
 
-Place  Car      Final position  Finish cycle Turns 
+Place  Car      Final position  Finish cycle  Turns
 ------------------------------------------------------------
-1st    Car C    100.0           10           10    
-2nd    Car B    100.0           12           11    
-3rd    Car A    100.0           13           10    
-4th    Car D    100.0           13           11    
+#1     Car C    100.0           10            10
+#2     Car A    100.0           12            9
+#3     Car B    100.0           12            11
+#4     Car D    100.0           14            12
 ------------------------------------------------------------
-Round-Robin cycles: 13   |   Turns given: 42
+Round-Robin cycles: 14   |   Turns given: 42
 Thread cleanup: 5 worker thread(s) joined - ALL TERMINATED SAFELY
 ============================================================
