@@ -177,12 +177,10 @@ Saved output is in `docs/test-evidence/`.
 ---
 
 ## 8. Team responsibilities
-
+ 
 | Member | Responsibility |
 |--------|----------------|
-| _Name 1_ | Scheduler and synchronization (`Scheduler`, `RaceState`) |
-| _Name 2_ | Car threads and movement rule (`CarThread`, `RaceState`) |
-| _Name 3_ | Bonus features (`WeatherThread`, `Track`, bonus rules) |
-| _Name 4_ | GUI (`RaceWindow`, `TrackPanel`) |
-| _Name 5_ | Console view, configuration and README (`ConsoleView`, `Config`) |
-| _Name 6_ | Testing (`RaceTests`), report and screenshots |
+| Arsany Ehab | Scheduler and synchronization (`Scheduler`, `RaceState`, `Main`), report and diagrams |
+| Omar Mustafa | Car threads, movement rule and bonus features (`CarThread`, `WeatherThread`, `Track`, bonus rules in `RaceState`) |
+| Anas Radwan | GUI (`RaceWindow`, `TrackPanel`, `Snapshot`, `RaceListener`) |
+| Marwan Amer | Console view, configuration, testing and README (`ConsoleView`, `Config`, `RaceTests`), screenshots and test evidence |
