@@ -56,6 +56,7 @@ final class RaceState {
     private boolean raceOver, stopRequested, turnInProgress;
     private int cycle, currentCar = NO_CAR, lastCar = NO_CAR;
     private double turnStart;
+    private long raceStartNanos, turnStartNanos;                   // real clock, for burst time and time taken
     private Track.Weather weather = Track.Weather.CLEAR;
     private final List<Car> finishOrder = new ArrayList<>();
     private final List<Turn> history = new ArrayList<>();
@@ -77,7 +78,7 @@ final class RaceState {
 
     // ======================================================== scheduler side
 
-    void start()               { withLock(() -> { phase = Phase.RUNNING; publish(Event.START, setupText()); }); }
+    void start()               { withLock(() -> { phase = Phase.RUNNING; publish(Event.START, setupText()); raceStartNanos = System.nanoTime(); }); }
     void beginCycle(int c)     { withLock(() -> { cycle = c; publish(Event.CYCLE, "===== Round-Robin cycle " + c + " ====="); }); }
     boolean isFinished(int id) { return withLock(() -> cars.get(id).finished()); }
 
@@ -106,6 +107,7 @@ final class RaceState {
             turnInProgress = true;
             turnStart = cars.get(id).position;
             publish(Event.TURN, "Scheduler -> " + cars.get(id).name + " gets the turn (quantum = " + config.quantum + " steps)");
+            turnStartNanos = System.nanoTime();
             turnStarted[id].signal();             // wake exactly this car
             while (turnInProgress) {
                 turnEnded.await();                // sleep until the car yields
@@ -194,7 +196,10 @@ final class RaceState {
             if (id != currentCar) return;
             Car car = cars.get(id);
             car.turns++;
-            if (!car.finished()) car.status = car.skipTurns > 0 ? Car.Status.BLOCKED : Car.Status.WAITING;
+            if (!car.finished()) {                // finish() already closed the last burst of a finished car
+                car.burstNanos += System.nanoTime() - turnStartNanos;
+                car.status = car.skipTurns > 0 ? Car.Status.BLOCKED : Car.Status.WAITING;
+            }
             history.add(new Turn(cycle, id, turnStart, car.position));
             currentCar = NO_CAR;
             turnInProgress = false;
@@ -283,6 +288,9 @@ final class RaceState {
     }
 
     private void finish(Car car) {
+        long now = System.nanoTime();
+        car.burstNanos += now - turnStartNanos;
+        car.finishNanos = now - raceStartNanos;
         finishOrder.add(car);
         car.status = Car.Status.FINISHED;
         car.rank = finishOrder.size();

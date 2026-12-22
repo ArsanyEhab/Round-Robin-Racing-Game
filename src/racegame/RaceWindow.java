@@ -2,6 +2,7 @@ package racegame;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Arrays;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
@@ -16,6 +17,8 @@ final class RaceWindow extends JFrame implements RaceListener {
     private final SidePanel side = new SidePanel();
     private final JTextArea log = new JTextArea();
     private final JSpinner cars, distance, quantum, delay;
+    private final JSpinner[] speeds = new JSpinner[Config.DEFAULT_SPEEDS.length];   // one per possible car
+    private final JLabel[] speedLabels = new JLabel[speeds.length];
     private final JCheckBox bonus, stopAtWinner;
     private final JButton startButton = new JButton("Start Race"), stopButton = new JButton("Stop");
     private final Config defaults;
@@ -37,6 +40,20 @@ final class RaceWindow extends JFrame implements RaceListener {
                 "ms / step:", delay, bonus, stopAtWinner, startButton, stopButton}) {
             controls.add(o instanceof String text ? new JLabel(text) : (Component) o);
         }
+        JPanel speedRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
+        speedRow.add(new JLabel("Speed (units / step):"));
+        for (int id = 0; id < speeds.length; id++) {
+            speeds[id] = speedSpinner(defaults.speedOf(id));
+            speedLabels[id] = new JLabel(Car.nameOf(id));
+            speedRow.add(speedLabels[id]);
+            speedRow.add(speeds[id]);
+        }
+        cars.addChangeListener(e -> showSpeedFields());
+        showSpeedFields();
+        JPanel settings = new JPanel(new GridLayout(2, 1));
+        settings.add(controls);
+        settings.add(speedRow);
+
         startButton.addActionListener(e -> requestStart());
         stopButton.addActionListener(e -> { Scheduler s = current; if (s != null) s.requestStop(); });
 
@@ -48,7 +65,7 @@ final class RaceWindow extends JFrame implements RaceListener {
         logScroll.setPreferredSize(new Dimension(1200, 190));
         logScroll.setBorder(BorderFactory.createTitledBorder("Scheduler log"));
 
-        add(controls, BorderLayout.NORTH);
+        add(settings, BorderLayout.NORTH);
         add(track, BorderLayout.CENTER);
         add(side, BorderLayout.EAST);
         add(logScroll, BorderLayout.SOUTH);
@@ -99,7 +116,7 @@ final class RaceWindow extends JFrame implements RaceListener {
         c.delayMs = (Integer) delay.getValue();
         c.bonus = bonus.isSelected();
         c.stopAtWinner = stopAtWinner.isSelected();
-        c.speeds = defaults.speeds;
+        c.speeds = Arrays.stream(speeds).mapToDouble(s -> (Double) s.getValue()).toArray();
         c.seed = races++ == 0 ? defaults.seed : System.nanoTime();   // new track for every new race
         log.setText("");
         setRunning(true);
@@ -110,8 +127,18 @@ final class RaceWindow extends JFrame implements RaceListener {
         for (JComponent c : new JComponent[]{cars, distance, quantum, delay, bonus, stopAtWinner, startButton}) {
             c.setEnabled(!running);
         }
+        for (JSpinner speed : speeds) speed.setEnabled(!running);
         startButton.setText(races == 0 ? "Start Race" : "New Race");
         stopButton.setEnabled(running);
+    }
+
+    /** Shows one speed field for every car that takes part in the race. */
+    private void showSpeedFields() {
+        for (int id = 0; id < speeds.length; id++) {
+            boolean used = id < (Integer) cars.getValue();
+            speeds[id].setVisible(used);
+            speedLabels[id].setVisible(used);
+        }
     }
 
     private void append(String text) {
@@ -121,6 +148,15 @@ final class RaceWindow extends JFrame implements RaceListener {
 
     private static JSpinner spinner(int value, int min, int max, int step) {
         return new JSpinner(new SpinnerNumberModel(Math.max(min, Math.min(max, value)), min, max, step));
+    }
+
+    /** 0.5 to 20 units per step; the range widens if --speeds asked for a value outside it. */
+    private static JSpinner speedSpinner(double value) {
+        JSpinner spinner = new JSpinner(new SpinnerNumberModel(value, Math.min(0.5, value), Math.max(20.0, value), 0.1));
+        JSpinner.NumberEditor editor = new JSpinner.NumberEditor(spinner, "0.0##");
+        editor.getTextField().setColumns(4);
+        spinner.setEditor(editor);
+        return spinner;
     }
 
     /** Makes the scheduling visible: cycle, current turn, cyclic order and finishing order. */

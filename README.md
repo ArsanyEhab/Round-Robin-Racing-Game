@@ -95,6 +95,7 @@ distance (see test T2).
 | Control | What it does |
 |---------|--------------|
 | **Cars / Finish / Quantum / ms per step** | Race settings (locked while a race runs) |
+| **Speed (units / step)** | One field per car, so each car's base speed can be set by hand (0.5 to 20). Fields appear or disappear when the number of cars changes |
 | **Bonus features** | Turns obstacles, boost zones, weather and random events on or off |
 | **Stop at first winner** | End the race as soon as the first car finishes |
 | **Start Race / New Race** | Starts a race with the current settings (each new race gets a new track) |
@@ -109,6 +110,11 @@ What the window shows:
 * **Scheduler log**: every turn, skip, event and the final results table.
 
 The console version prints the same log and redraws a text track after every turn.
+
+The results table also shows two real-clock times for each car:
+* **Burst time**: how long the car was actually driving (the sum of its turns).
+* **Time taken**: from the start of the race until the car crossed the finish line, including
+  the time it waited for the other cars. A car that did not finish (DNF) shows `-`.
 
 ---
 

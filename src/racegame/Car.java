@@ -14,6 +14,8 @@ final class Car {
     double position = 0;
     Status status = Status.WAITING;
     int turns, rank, finishCycle; // rank 0 = not finished yet
+    long burstNanos;              // real time spent driving (holding the turn)
+    long finishNanos;             // real time from the race start until this car finished
 
     // Bonus effects
     int slowSteps, nitroSteps, skipTurns;
@@ -22,9 +24,11 @@ final class Car {
 
     Car(int id, double speed) {
         this.id = id;
-        this.name = "Car " + (char) ('A' + id);
+        this.name = nameOf(id);
         this.speed = speed;
     }
+
+    static String nameOf(int id) { return "Car " + (char) ('A' + id); }
 
     boolean finished() {
         return status == Status.FINISHED;
@@ -32,6 +36,6 @@ final class Car {
 
     Snapshot.CarView view() {
         return new Snapshot.CarView(id, name, position, status, turns, rank, finishCycle,
-                slowSteps > 0, nitroSteps > 0, skipTurns);
+                slowSteps > 0, nitroSteps > 0, skipTurns, burstNanos, finishNanos);
     }
 }

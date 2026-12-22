@@ -7,7 +7,8 @@ record Snapshot(RaceState.Phase phase, int cycle, int currentCar, int lastCar, T
                 int quantum, Track track, List<CarView> cars, List<Integer> finishOrder) {
 
     record CarView(int id, String name, double position, Car.Status status, int turns, int rank,
-                   int finishCycle, boolean slowed, boolean nitro, int skipTurns) {
+                   int finishCycle, boolean slowed, boolean nitro, int skipTurns,
+                   long burstNanos, long finishNanos) {
 
         boolean finished() { return status == Car.Status.FINISHED; }
 
